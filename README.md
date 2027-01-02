@@ -51,6 +51,25 @@ The [React desk](frontend/src/pages/Trace.jsx) sends a transfer ID and case vers
 
 > The public sandbox uses synthetic transactions. It has no bank connection, PDF extraction or money movement. Review a case within 24 hours. Inactive sessions can expire earlier at capacity.
 
+## Read an exported case
+
+Open the [synthetic TR-8039 export](docs/tr-8039.json) or check it locally with
+`python -m json.tool docs/tr-8039.json`. The example uses local rules and placeholder
+`workflow` and `run` identifiers.
+
+- **Check the amounts.** Both values are integer euro cents. The wallet debit
+  (`amount`, 76500) was EUR 765.00. The bank settled EUR 756.00 (`paid`, 75600).
+  The matching reference and `SETTLED` status still leave a EUR 9.00 shortfall.
+- **Trace the advice.** Follow each sender, recipient, tool and finding in
+  `agent.steps`. The Java rules recommend `ESCALATE` in `recommendation`.
+  The case lead suggests requesting the bank receipt in `agent.advice`.
+- **Verify the decision.** At `stage` 3 the operator can still review the case.
+  Stage 4 means reconciled. Here, stage 5 and the last `log` entry,
+  “Operator escalated case”, confirm the operator chose escalation.
+
+The case log summarizes events for the desk. For the full execution history,
+inspect the original workflow run in Temporal using the IDs from your own export.
+
 ## Run locally
 
 Install [uv](https://docs.astral.sh/uv/), Make and JDK 17+ with `java` and `javac` on PATH. From a checkout run one command.

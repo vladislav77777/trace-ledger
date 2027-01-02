@@ -1,0 +1,172 @@
+{
+  "caseId": "TR-8039",
+  "agent": {
+    "advice": "Request the bank receipt.",
+    "finding": "Bank variance EUR -9.00.",
+    "model": "Local rules",
+    "seconds": 0,
+    "steps": [
+      {
+        "finding": "TR-8039",
+        "kind": "rule",
+        "recipient": "Ledger",
+        "sender": "Intake",
+        "time": "2027-01-02T06:58:04.140350+00:00",
+        "tool": "Wallet debit"
+      },
+      {
+        "finding": "Advice RA-5011 · EUR 765.00",
+        "kind": "agent",
+        "recipient": "Bank",
+        "seconds": 0,
+        "sender": "Documents",
+        "time": "2027-01-02T06:58:05.241+00:00",
+        "tool": "Read remittance amount"
+      },
+      {
+        "finding": "Wallet debit EUR 765.00 · SEPA-9006",
+        "kind": "agent",
+        "recipient": "Bank",
+        "seconds": 0,
+        "sender": "Ledger",
+        "time": "2027-01-02T06:58:05.250+00:00",
+        "tool": "Read wallet debit"
+      },
+      {
+        "finding": "Bank variance EUR -9.00.",
+        "kind": "rule",
+        "recipient": "Risk",
+        "sender": "Java rules",
+        "time": "2027-01-02T06:58:11.561659+00:00",
+        "tool": "ESCALATE"
+      },
+      {
+        "finding": "Bank variance EUR -9.00",
+        "kind": "agent",
+        "recipient": "Risk",
+        "seconds": 0,
+        "sender": "Bank",
+        "time": "2027-01-02T06:58:11.624+00:00",
+        "tool": "Compare amounts"
+      },
+      {
+        "finding": "Already settled · do not resend",
+        "kind": "agent",
+        "recipient": "Case lead",
+        "seconds": 0,
+        "sender": "Risk",
+        "time": "2027-01-02T06:58:11.756+00:00",
+        "tool": "Duplicate payout risk"
+      },
+      {
+        "finding": "Request the bank receipt.",
+        "kind": "agent",
+        "recipient": "Operator",
+        "seconds": 0,
+        "sender": "Case lead",
+        "time": "2027-01-02T06:58:12.004+00:00",
+        "tool": "Suggested action"
+      }
+    ],
+    "tokens": 0
+  },
+  "amount": 76500,
+  "attempts": {
+    "Bank": 1,
+    "Case lead": 1,
+    "Documents": 1,
+    "Ledger": 1,
+    "Risk": 1,
+    "Statement": 1
+  },
+  "case": "TR-8039",
+  "city": "Porto",
+  "drill": false,
+  "error": "",
+  "expires": 1798959484,
+  "facts": "Bank variance EUR -9.00.",
+  "id": "TR-8039",
+  "interrupted": "",
+  "log": [
+    {
+      "label": "Ledger debit found · Temporal workflow started",
+      "time": "2027-01-02T06:58:04.140350+00:00"
+    },
+    {
+      "label": "Statement check requested",
+      "time": "2027-01-02T06:58:05.092513+00:00"
+    },
+    {
+      "label": "Documents · attempt 1",
+      "time": "2027-01-02T06:58:05.247638+00:00"
+    },
+    {
+      "label": "Ledger · attempt 1",
+      "time": "2027-01-02T06:58:05.247638+00:00"
+    },
+    {
+      "label": "Documents → Bank · Read remittance amount",
+      "time": "2027-01-02T06:58:05.280146+00:00"
+    },
+    {
+      "label": "Ledger → Bank · Read wallet debit",
+      "time": "2027-01-02T06:58:05.280146+00:00"
+    },
+    {
+      "label": "Statement · attempt 1",
+      "time": "2027-01-02T06:58:05.381812+00:00"
+    },
+    {
+      "label": "Statement received · Java ESCALATE",
+      "time": "2027-01-02T06:58:11.561659+00:00"
+    },
+    {
+      "label": "Bank · attempt 1",
+      "time": "2027-01-02T06:58:11.618762+00:00"
+    },
+    {
+      "label": "Bank → Risk · Compare amounts",
+      "time": "2027-01-02T06:58:11.659367+00:00"
+    },
+    {
+      "label": "Risk · attempt 1",
+      "time": "2027-01-02T06:58:11.755195+00:00"
+    },
+    {
+      "label": "Risk → Case lead · Duplicate payout risk",
+      "time": "2027-01-02T06:58:11.807201+00:00"
+    },
+    {
+      "label": "Case lead · attempt 1",
+      "time": "2027-01-02T06:58:12.002597+00:00"
+    },
+    {
+      "label": "Case lead → Operator · Suggested action",
+      "time": "2027-01-02T06:58:12.043334+00:00"
+    },
+    {
+      "label": "Awaiting operator review",
+      "time": "2027-01-02T06:58:12.043334+00:00"
+    },
+    {
+      "label": "Operator escalated case",
+      "time": "2027-01-02T06:58:15.244874+00:00"
+    }
+  ],
+  "outage": false,
+  "paid": 75600,
+  "paused": false,
+  "pending": [],
+  "receipt": "SEPA-9006",
+  "recommendation": "ESCALATE",
+  "ref": "SEPA-9006",
+  "restarted": false,
+  "restarting": "",
+  "retries": 0,
+  "run": "example-run-1",
+  "running": false,
+  "stage": 5,
+  "status": "SETTLED",
+  "version": 4,
+  "workflow": "example-porto"
+}
